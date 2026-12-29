@@ -1,0 +1,36 @@
+[
+  {
+    "type": "dropdown",
+    "property": "unfold.tabs",
+    "label": "Tabs",
+    "defaultValue": "slab",
+    "placeholder": false,
+    "options": [
+      { "label": "Slab: all in one panel", "value": "slab" },
+      { "label": "Blocks: a tile each", "value": "blocks" }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "property": "unfold.tiles",
+    "label": "Tiles",
+    "defaultValue": "smoke",
+    "placeholder": false,
+    "options": [
+      { "label": "Smoke", "value": "smoke" },
+      { "label": "Glass", "value": "glass" },
+      { "label": "Black", "value": "black" }
+    ]
+  },
+  {
+    "type": "checkbox",
+    "property": "zen.widget.linux.transparency",
+    "label": "See your wallpaper through it (Linux)",
+    "restart": true
+  },
+  {
+    "type": "checkbox",
+    "property": "unfold.still",
+    "label": "Turn the folding off"
+  }
+]

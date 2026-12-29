@@ -1,0 +1,9 @@
+/* unfold for Zen, by ItsXyzzy. GPL-3.0.
+   The bar writes its colours here, if you use it. There's nothing there if you don't, and that's fine. */
+@import url("../../unfold-colours.css");
+@import url("css/base.css");
+@import url("css/sidebar.css");
+@import url("css/tabs.css");
+@import url("css/search.css");
+@import url("css/menus.css");
+@import url("css/settings.css");

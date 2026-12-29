@@ -1,0 +1,140 @@
+/* The address bar, and what it unfolds into */
+
+:root[zen-single-toolbar="true"] #nav-bar {
+  --zen-toolbar-height: var(--uf-size) !important;
+  margin-bottom: var(--uf-gap) !important;
+}
+#urlbar-container {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+/* What's left behind in the sidebar while it's open */
+#urlbar-container:has(#urlbar[zen-floating-urlbar="true"]) {
+  background: var(--uf-tile) !important;
+  margin: 0 !important;
+  height: var(--uf-size) !important;
+}
+#urlbar,
+#urlbar .urlbar-background {
+  border-radius: 0 !important;
+}
+#urlbar:not([breakout-extend]) {
+  padding: 0 !important;
+  --urlbar-margin-inline: 0px !important;
+}
+#urlbar:not([breakout-extend]) .urlbar-background {
+  margin: 0 !important;
+  background: var(--uf-tile) !important;
+}
+#urlbar:not([breakout-extend]):hover .urlbar-background {
+  background: var(--uf-lift) !important;
+}
+#urlbar :is(#identity-icon-box, .urlbar-page-action, #identity-box) {
+  border-radius: 0 !important;
+}
+
+/* ---- Open: a block to type in, then a block for each thing it found */
+#urlbar[breakout-extend] {
+  & .urlbar-background {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+  }
+  & .urlbar-input-container {
+    background: var(--uf-solid) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: inset 5px 0 var(--uf-now);
+    padding-inline-start: 14px !important;
+  }
+  & .urlbarView {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  & #urlbar-results {
+    padding: 0 !important;
+    margin: var(--uf-gap) 0 0 !important;
+    max-height: calc(48px * 7) !important;
+  }
+}
+#zen-urlbar-underlay {
+  display: none !important;
+}
+.urlbarView-row {
+  --uf-mine: var(--uf-pink);
+  --urlbarview-row-min-height: var(--uf-size) !important;
+  box-sizing: border-box !important;
+  min-height: var(--uf-size) !important;
+  margin: 0 0 var(--uf-gap) !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: var(--uf-solid) !important;
+  color: var(--uf-paper) !important;
+}
+.urlbarView-row:nth-child(6n + 2) { --uf-mine: var(--uf-orange); }
+.urlbarView-row:nth-child(6n + 3) { --uf-mine: var(--uf-yellow); }
+.urlbarView-row:nth-child(6n + 4) { --uf-mine: var(--uf-green); }
+.urlbarView-row:nth-child(6n + 5) { --uf-mine: var(--uf-blue); }
+.urlbarView-row:nth-child(6n + 6) { --uf-mine: var(--uf-violet); }
+.urlbarView-row-inner {
+  box-sizing: border-box !important;
+  min-height: var(--uf-size) !important;
+  align-items: center !important;
+  padding: 0 12px 0 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.urlbarView-favicon {
+  box-sizing: border-box !important;
+  width: var(--uf-size) !important;
+  height: var(--uf-size) !important;
+  min-width: var(--uf-size) !important;
+  padding: 7px !important;
+  margin: 0 14px 0 0 !important;
+  border: 5px solid var(--uf-mine) !important;
+  border-radius: 0 !important;
+  background: var(--uf-ink) !important;
+}
+.urlbarView-row:not([selected]):hover {
+  background: var(--uf-lift) !important;
+}
+.urlbarView-row[selected] {
+  background: var(--uf-now) !important;
+
+  & *,
+  & .urlbarView-title-separator::before {
+    color: var(--uf-ink) !important;
+  }
+  & .urlbarView-favicon {
+    border-color: var(--uf-now) !important;
+    background: var(--uf-ink) !important;
+    color: var(--uf-paper) !important;
+    fill: var(--uf-paper) !important;
+  }
+}
+:is(.urlbarView-prettyName, .urlbarView-tabGroup, .urlbarView-shortcutContent, #urlbar-label-box, #urlbar-search-mode-indicator) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#urlbar-search-mode-indicator {
+  background: var(--uf-now) !important;
+}
+#urlbar-search-mode-indicator-title {
+  color: var(--uf-ink) !important;
+}
+
+@media not (prefers-reduced-motion: reduce) {
+  @media not -moz-pref("unfold.still") {
+    #urlbar[breakout-extend] .urlbarView-row {
+      transform-origin: top;
+      animation: uf-fold 0.3s var(--uf-swing) backwards;
+    }
+    .urlbarView-row:nth-child(2) { animation-delay: 30ms !important; }
+    .urlbarView-row:nth-child(3) { animation-delay: 60ms !important; }
+    .urlbarView-row:nth-child(4) { animation-delay: 90ms !important; }
+    .urlbarView-row:nth-child(5) { animation-delay: 120ms !important; }
+    .urlbarView-row:nth-child(n + 6) { animation-delay: 150ms !important; }
+  }
+}

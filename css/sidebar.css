@@ -1,0 +1,255 @@
+/* Down the side, apart from the tabs */
+
+#browser {
+  --zen-min-toolbox-padding: var(--uf-gap) !important;
+  --zen-toolbox-padding: var(--uf-gap) !important;
+}
+#navigator-toolbox {
+  --tab-min-height: var(--uf-size) !important;
+  --tab-margin-block: 0px !important;
+  padding-block: var(--uf-gap) !important;
+}
+
+/* ---- The buttons at the top */
+:root[zen-single-toolbar="true"] #zen-sidebar-top-buttons {
+  --zen-toolbar-height: var(--uf-size);
+  margin: 0 0 var(--uf-gap) !important;
+  background: var(--uf-tile) !important;
+}
+#zen-sidebar-top-buttons .toolbarbutton-1,
+#nav-bar .toolbarbutton-1,
+#zen-sidebar-foot-buttons > .toolbarbutton-1 {
+  color: var(--uf-paper) !important;
+  border-radius: 0 !important;
+}
+#zen-sidebar-top-buttons :is(.toolbarbutton-icon, .toolbarbutton-badge-stack),
+#nav-bar :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  border-radius: 0 !important;
+}
+#zen-sidebar-top-buttons .toolbarbutton-1:not([disabled]):is(:hover, [open]) :is(.toolbarbutton-icon, .toolbarbutton-badge-stack),
+#nav-bar .toolbarbutton-1:not([disabled]):is(:hover, [open]) :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+  fill: var(--uf-ink) !important;
+}
+
+/* ---- Essentials */
+.zen-essentials-container {
+  gap: var(--uf-gap) !important;
+}
+:root .zen-essentials-container:not(:empty) {
+  padding-block: 0 var(--uf-gap) !important;
+}
+.tabbrowser-tab[zen-essential="true"] .tab-background {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: var(--uf-tile) !important;
+  box-shadow: none !important;
+}
+.tabbrowser-tab[zen-essential="true"] .tab-background::after,
+.tabbrowser-tab[zen-essential="true"] .tab-background::before {
+  display: none !important;
+}
+.tabbrowser-tab[zen-essential="true"]:hover .tab-background {
+  background: var(--uf-lift) !important;
+}
+.tabbrowser-tab[zen-essential="true"][visuallyselected] .tab-background {
+  background: var(--uf-now) !important;
+}
+
+/* ---- Which space you're in: a square with its number or its icon, then its name */
+#tabbrowser-arrowscrollbox {
+  counter-reset: space;
+}
+zen-workspace {
+  counter-increment: space;
+  --uf-mine: var(--uf-pink);
+}
+zen-workspace:nth-of-type(5n + 2) { --uf-mine: var(--uf-orange); }
+zen-workspace:nth-of-type(5n + 3) { --uf-mine: var(--uf-yellow); }
+zen-workspace:nth-of-type(5n + 4) { --uf-mine: var(--uf-green); }
+zen-workspace:nth-of-type(5n + 5) { --uf-mine: var(--uf-blue); }
+:root[privatebrowsingmode="temporary"] zen-workspace { --uf-mine: var(--uf-violet); }
+
+.zen-current-workspace-indicator {
+  --zen-workspace-indicator-gap: 0px !important;
+  min-height: var(--uf-size) !important;
+  max-height: var(--uf-size) !important;
+  padding: 0 var(--uf-gap) !important;
+  font-size: 17px !important;
+}
+.zen-current-workspace-indicator::before {
+  display: none !important;
+}
+.zen-current-workspace-indicator-stack {
+  width: var(--uf-size);
+  height: var(--uf-size);
+  margin: 0 !important;
+  flex: none;
+  position: relative;
+  background: var(--uf-mine);
+  color: var(--uf-ink);
+  fill: var(--uf-ink);
+  align-items: center;
+  justify-content: center;
+}
+.zen-current-workspace-indicator-stack > * {
+  margin: auto !important;
+}
+.zen-current-workspace-indicator-icon {
+  color: var(--uf-ink) !important;
+  fill: var(--uf-ink) !important;
+}
+.zen-current-workspace-indicator-chevron {
+  -moz-context-properties: fill, fill-opacity;
+  fill: var(--uf-ink) !important;
+}
+.zen-current-workspace-indicator-stack[no-icon="true"]:not([zen-emoji-open="true"])::after {
+  content: counter(space);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+/* The arrow for tucking pinned tabs away takes its place */
+:root[zen-sidebar-expanded] zen-workspace[haspinnedtabs] .zen-current-workspace-indicator:hover .zen-current-workspace-indicator-stack::after,
+:root[zen-sidebar-expanded] zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator-stack::after {
+  display: none;
+}
+.zen-current-workspace-indicator-name {
+  color: var(--uf-paper) !important;
+  font-weight: 700 !important;
+  padding-inline: 12px 0 !important;
+}
+
+/* ---- Along the bottom */
+#zen-sidebar-foot-buttons {
+  margin-top: var(--uf-gap) !important;
+}
+#zen-sidebar-foot-buttons > .toolbarbutton-1 {
+  background: var(--uf-tile) !important;
+  width: var(--uf-size) !important;
+  min-width: var(--uf-size) !important;
+  max-width: var(--uf-size) !important;
+  height: var(--uf-size) !important;
+  max-height: var(--uf-size) !important;
+  margin: 0 !important;
+  align-items: center;
+  justify-content: center;
+}
+#zen-sidebar-foot-buttons > .toolbarbutton-1 :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+#zen-sidebar-foot-buttons > .toolbarbutton-1:is(:hover, [open]) {
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+  fill: var(--uf-ink) !important;
+}
+
+/* Your spaces, as dots. The long one's the one you're in. */
+#zen-workspaces-button {
+  gap: var(--uf-gap) !important;
+  align-items: center;
+  height: var(--uf-size) !important;
+}
+#zen-workspaces-button > toolbarbutton {
+  --uf-mine: var(--uf-pink);
+  width: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+  opacity: 1 !important;
+  filter: none !important;
+  border-radius: 0 !important;
+  background: var(--uf-mine) !important;
+  transition: min-width 0.3s var(--uf-swing), max-width 0.3s var(--uf-swing), width 0.3s var(--uf-swing) !important;
+}
+#zen-workspaces-button > toolbarbutton:nth-child(5n + 2) { --uf-mine: var(--uf-orange); }
+#zen-workspaces-button > toolbarbutton:nth-child(5n + 3) { --uf-mine: var(--uf-yellow); }
+#zen-workspaces-button > toolbarbutton:nth-child(5n + 4) { --uf-mine: var(--uf-green); }
+#zen-workspaces-button > toolbarbutton:nth-child(5n + 5) { --uf-mine: var(--uf-blue); }
+#zen-workspaces-button > toolbarbutton[active="true"] {
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+}
+#zen-workspaces-button > toolbarbutton::after,
+#zen-workspaces-button > toolbarbutton > * {
+  display: none !important;
+}
+
+/* ---- When it's just icons */
+#navigator-toolbox:not([zen-sidebar-expanded="true"]) {
+  & .zen-current-workspace-indicator {
+    opacity: 1 !important;
+    padding: 0 !important;
+  }
+  & .zen-current-workspace-indicator-icon {
+    display: flex !important;
+  }
+  & .zen-current-workspace-indicator-stack::after {
+    display: grid !important;
+  }
+  & .zen-current-workspace-indicator-stack[no-icon="true"] > * {
+    visibility: hidden;
+  }
+  & .tab-background,
+  & #tabs-newtab-button {
+    border-radius: 0 !important;
+  }
+  & .tabbrowser-tab:is([visuallyselected], [multiselected]) > .tab-stack > .tab-background {
+    background: var(--uf-mine, var(--uf-now)) !important;
+  }
+  /* Keeps the icon readable on top of the colour */
+  & .tabbrowser-tab:is([visuallyselected], [multiselected]) .tab-icon-stack::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    background: var(--uf-ink);
+  }
+  & .tab-icon-stack > .tab-icon-image {
+    position: relative;
+  }
+  & #zen-workspaces-button {
+    height: auto !important;
+    padding-block: 4px;
+    overflow: hidden;
+  }
+  & #zen-workspaces-button > toolbarbutton {
+    flex: none;
+    transition: height 0.3s var(--uf-swing), min-height 0.3s var(--uf-swing) !important;
+  }
+  & #zen-workspaces-button > toolbarbutton[active="true"] {
+    width: 14px !important;
+    min-width: 14px !important;
+    max-width: 14px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+  }
+}
+
+/* ---- Compact mode. It floats over the page, so it can't be see-through. */
+:root[zen-compact-mode="true"] #navigator-toolbox {
+  --uf-tile: var(--uf-solid);
+}
+:root[zen-compact-mode="true"] #navigator-toolbox .zen-browser-generic-background,
+:root[zen-compact-mode="true"] #navigator-toolbox .zen-browser-generic-background::after,
+:root[zen-compact-mode="true"] #navigator-toolbox .zen-browser-generic-background::before {
+  background: var(--uf-behind) !important;
+  opacity: 1 !important;
+}
+:root[zen-compact-mode="true"] #navigator-toolbox #titlebar,
+:root[zen-compact-mode="true"] #navigator-toolbox {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Notes that pop up at the bottom, like after an update */
+.zen-sidebar-notification,
+zen-sidebar-notification {
+  border-radius: 0 !important;
+  background: var(--uf-solid) !important;
+}

@@ -1,0 +1,40 @@
+/* Zen's settings, which open in a window of their own */
+
+#zen-settings-window {
+  color-scheme: dark !important;
+  font-family: "unfold Barlow", sans-serif !important;
+  font-weight: 600 !important;
+
+  --zen-settings-background: var(--uf-ink) !important;
+  --zen-settings-sidebar-background: #1E1533 !important;
+  --zen-settings-sidebar-translucent-background: transparent !important;
+  --zen-settings-sidebar-border-color: transparent !important;
+  --zen-settings-separator-color: rgb(255 255 255 / 0.1) !important;
+  --zen-settings-card-background: #1E1533 !important;
+  --zen-settings-sticky-background: var(--uf-ink) !important;
+  --zen-settings-hover-background: var(--uf-lift) !important;
+  --zen-settings-button-background: var(--uf-lift) !important;
+  --zen-settings-button-background-hover: color-mix(in srgb, var(--uf-lift) 80%, white) !important;
+  --zen-settings-text-color: var(--uf-paper) !important;
+  --zen-settings-subtitle-color: var(--uf-paper) !important;
+  --zen-settings-muted-color: rgb(255 255 255 / 0.65) !important;
+  --zen-settings-heart-color: var(--uf-pink) !important;
+}
+#zen-settings-window #zen-settings-root * {
+  border-radius: 0 !important;
+  accent-color: var(--uf-now);
+}
+#zen-settings-window .zen-settings-category[aria-selected="true"] {
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+}
+#zen-settings-window .zen-settings-button-primary,
+#zen-settings-window .zen-settings-button[primary],
+#zen-settings-window .zen-settings-button.primary {
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+}
+#zen-settings-window .zen-settings-switch:checked,
+#zen-settings-window input[type="checkbox"]:checked {
+  background-color: var(--uf-now) !important;
+}

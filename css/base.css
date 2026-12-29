@@ -1,0 +1,178 @@
+/* Colours, sizes, and squaring everything off */
+
+@font-face {
+  font-family: "unfold Barlow";
+  src: url("../fonts/Barlow-SemiBold.ttf");
+  font-weight: 100 600;
+}
+@font-face {
+  font-family: "unfold Barlow";
+  src: url("../fonts/Barlow-Bold.ttf");
+  font-weight: 700 900;
+}
+
+:root {
+  --uf-pink: var(--unfold-pink, #FF6B97);
+  --uf-orange: var(--unfold-orange, #FF8F4A);
+  --uf-yellow: var(--unfold-yellow, #FFD23F);
+  --uf-green: var(--unfold-green, #4FE0A0);
+  --uf-blue: var(--unfold-blue, #58B4FF);
+  --uf-violet: var(--unfold-violet, #B08CFF);
+
+  --uf-ink: #120C20;
+  --uf-paper: #FFFFFF;
+  --uf-lift: #3A2F56;
+  --uf-line: rgb(255 255 255 / 0.34);
+  /* What tiles are made of */
+  --uf-tile: rgb(18 12 32 / 0.8);
+  /* Things that sit on top of a page can't be see-through, or you couldn't read them */
+  --uf-solid: var(--uf-ink);
+  /* Behind it all, when you can't see your wallpaper */
+  --uf-behind: #241A3D;
+
+  --uf-size: 40px;
+  --uf-gap: 8px;
+  --uf-swing: cubic-bezier(0.2, 1.25, 0.35, 1);
+
+  /* The space you're in. Same order as the workspaces on the bar. */
+  --uf-now: var(--uf-pink);
+}
+:root:has(zen-workspace[active]:nth-of-type(5n + 2)) { --uf-now: var(--uf-orange); }
+:root:has(zen-workspace[active]:nth-of-type(5n + 3)) { --uf-now: var(--uf-yellow); }
+:root:has(zen-workspace[active]:nth-of-type(5n + 4)) { --uf-now: var(--uf-green); }
+:root:has(zen-workspace[active]:nth-of-type(5n + 5)) { --uf-now: var(--uf-blue); }
+/* Private windows are always violet */
+:root[privatebrowsingmode="temporary"] { --uf-now: var(--uf-violet) !important; }
+
+@media -moz-pref("unfold.tiles", "glass") {
+  :root { --uf-tile: rgb(18 12 32 / 0.52); }
+}
+@media -moz-pref("unfold.tiles", "black") {
+  :root { --uf-tile: #000000; --uf-solid: #000000; }
+}
+
+/* Zen's own colours and corners, swapped for ours */
+:root {
+  --zen-primary-color: var(--uf-now) !important;
+  --zen-border-radius: 0px !important;
+  --zen-native-inner-radius: 0px !important;
+  --zen-webview-border-radius: 0px !important;
+  --zen-element-separation: var(--uf-gap) !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --button-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --zen-big-shadow: none !important;
+
+  --toolbox-textcolor: var(--uf-paper) !important;
+  --toolbar-color: var(--uf-paper) !important;
+  --zen-branding-bg: var(--uf-ink) !important;
+  --zen-branding-bg-reverse: var(--uf-paper) !important;
+  --zen-colors-primary: var(--uf-lift) !important;
+  --zen-colors-secondary: var(--uf-lift) !important;
+  --zen-colors-tertiary: var(--uf-ink) !important;
+  --zen-colors-border: transparent !important;
+  --zen-colors-hover-bg: var(--uf-lift) !important;
+  --zen-main-browser-background: var(--uf-behind) !important;
+  --zen-main-browser-background-toolbar: var(--uf-behind) !important;
+  --zen-grainy-background-opacity: 0 !important;
+  --zen-toolbar-element-bg: var(--uf-tile) !important;
+  --zen-toolbar-element-bg-hover: var(--uf-lift) !important;
+  --toolbarbutton-background-color-hover: var(--uf-lift) !important;
+  --toolbarbutton-background-color-active: var(--uf-lift) !important;
+
+  --in-content-primary-button-background: var(--uf-now) !important;
+  --in-content-primary-button-background-hover: color-mix(in srgb, var(--uf-now) 85%, white) !important;
+  --in-content-primary-button-background-active: var(--uf-now) !important;
+  --in-content-primary-button-text-color: var(--uf-ink) !important;
+  --focus-outline-color: var(--uf-now) !important;
+}
+
+/* It's always dark, whatever the page or your system is */
+#browser,
+#navigator-toolbox,
+#urlbar,
+#zen-toast-container,
+menupopup,
+panel {
+  color-scheme: dark !important;
+}
+
+#main-window,
+#navigator-toolbox,
+#urlbar,
+menupopup,
+panel,
+#zen-toast-container {
+  font-family: "unfold Barlow", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Squircles would round the corners we've just squared off */
+#browser *,
+#browser *::before,
+#browser *::after {
+  corner-shape: round !important;
+}
+
+@media -moz-pref("zen.widget.linux.transparency") or (-moz-platform: macos) or (-moz-windows-mica) {
+  :root {
+    --zen-main-browser-background: transparent !important;
+    --zen-main-browser-background-toolbar: transparent !important;
+  }
+}
+/* Zen's own gradient. The spaces have colours of their own here. */
+#zen-browser-background {
+  display: none !important;
+}
+#zen-main-app-wrapper {
+  background: var(--uf-behind) !important;
+}
+@media -moz-pref("zen.widget.linux.transparency") or (-moz-platform: macos) or (-moz-windows-mica) {
+  #zen-main-app-wrapper {
+    background: transparent !important;
+  }
+}
+
+/* The page is a block like any other */
+#zen-tabbox-wrapper {
+  margin-block: var(--uf-gap) !important;
+}
+.browserSidebarContainer,
+.browserContainer,
+.browserStack,
+.browserStack browser,
+#sidebar-box {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Nothing open, or a page with no background of its own */
+#tabbrowser-tabpanels .browserSidebarContainer {
+  --zen-transparent-browser-background: var(--uf-tile) !important;
+}
+
+#zen-sidebar-splitter {
+  border-radius: 0 !important;
+  background: var(--uf-now) !important;
+}
+.zen-split-view-splitter::before {
+  background: var(--uf-now) !important;
+  border-radius: 0 !important;
+}
+
+/* Messages in the corner */
+.zen-toast {
+  border-radius: 0 !important;
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+  box-shadow: none !important;
+}
+
+/* How things fold open */
+@keyframes uf-fold {
+  from { transform: perspective(700px) rotateX(-90deg); }
+}

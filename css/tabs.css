@@ -1,0 +1,221 @@
+/* Tabs, folders, and the button for a new one */
+
+.tabbrowser-tab:not([zen-essential]) {
+  --uf-icon: transparent;
+}
+
+/* ---- What they share */
+:is(#navigator-toolbox, .zen-library-space-body)[zen-sidebar-expanded="true"] #tabbrowser-tabs .tabbrowser-tab:not([zen-essential], [zen-glance-tab]) {
+  & > .tab-stack > .tab-background {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: background-color 0.12s;
+  }
+  &:hover > .tab-stack > .tab-background {
+    background: var(--uf-lift) !important;
+  }
+  & > .tab-stack > .tab-content {
+    padding: 0 !important;
+  }
+
+  /* The icon has a square of its own */
+  & .tab-icon-stack {
+    width: var(--uf-size);
+    height: var(--uf-size);
+    margin: 0 !important;
+    flex: none;
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    align-items: center;
+    justify-content: center;
+  }
+  & .tab-icon-stack::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    background: var(--uf-icon);
+  }
+  & .tab-icon-stack > * {
+    margin: auto !important;
+    border-radius: 0 !important;
+  }
+  & .tab-icon-stack > :is(.tab-icon-image, .tab-throbber) {
+    position: relative;
+  }
+  & .tab-label-container {
+    margin-inline-start: 10px;
+  }
+  & .tab-label {
+    font-weight: 600 !important;
+  }
+  & .tab-close-button,
+  & .tab-reset-button {
+    width: 28px;
+    height: 28px;
+    margin: auto 6px auto 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* The one you're on */
+  &:is([visuallyselected], [multiselected]) {
+    --uf-icon: var(--uf-ink);
+    color: var(--uf-ink) !important;
+  }
+  &:is([visuallyselected], [multiselected]) > .tab-stack > .tab-background {
+    background: var(--uf-mine) !important;
+  }
+  &:is([visuallyselected], [multiselected]) .tab-icon-stack {
+    color: var(--uf-paper) !important;
+    fill: var(--uf-paper) !important;
+  }
+  &:is([visuallyselected], [multiselected]) :is(.tab-label, .zen-tab-sublabel, .tab-close-button, .tab-reset-button) {
+    color: var(--uf-ink) !important;
+  }
+}
+/* Tabs that aren't loaded yet are faint, not the whole tile */
+.tabbrowser-tab[pending] > .tab-stack > .tab-content {
+  opacity: 0.6;
+}
+
+/* ---- Folders */
+zen-folder {
+  margin: 0 !important;
+  --zen-folder-behind-bgcolor: color-mix(in srgb, var(--uf-mine) 60%, var(--uf-ink)) !important;
+  --zen-folder-front-bgcolor: var(--uf-mine) !important;
+  --zen-folder-stroke: var(--uf-ink) !important;
+}
+#navigator-toolbox[zen-sidebar-expanded] zen-folder > .tab-group-label-container {
+  height: var(--uf-size) !important;
+  padding: 0 !important;
+}
+#navigator-toolbox[zen-sidebar-expanded] zen-folder > .tab-group-label-container > .tab-group-folder-icon {
+  left: 6px !important;
+}
+#navigator-toolbox[zen-sidebar-expanded] zen-folder > .tab-group-label-container > :is(label, #tab-label-input) {
+  padding-inline-start: 50px !important;
+}
+zen-folder > .tab-group-label-container::before {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+/* ---- A new one */
+#tabbrowser-arrowscrollbox-periphery {
+  margin-inline: 0 !important;
+}
+#navigator-toolbox[zen-sidebar-expanded="true"] #tabs-newtab-button {
+  min-height: var(--uf-size) !important;
+  max-height: var(--uf-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: rgb(255 255 255 / 0.75) !important;
+
+  & > .toolbarbutton-icon {
+    width: 16px !important;
+    height: 16px !important;
+    margin: auto 12px !important;
+  }
+  & > .toolbarbutton-text {
+    padding-inline-start: 10px !important;
+    margin: 0 !important;
+  }
+  &:hover {
+    background: var(--uf-lift) !important;
+    color: var(--uf-paper) !important;
+  }
+  &[in-urlbar] {
+    background: var(--uf-now) !important;
+    color: var(--uf-ink) !important;
+  }
+}
+
+/* ---- The line under pinned tabs */
+.pinned-tabs-container-separator {
+  --zen-pinned-separator-color: var(--uf-line) !important;
+}
+.pinned-tabs-container-separator toolbarseparator {
+  height: 3px !important;
+  margin-inline: 12px !important;
+}
+/* Its Clear button only shows up when you point at the sidebar, so the line goes all the way until then */
+.pinned-tabs-container-separator toolbarbutton {
+  background-image: none !important;
+  margin-inline-end: 8px;
+}
+#navigator-toolbox:not([zen-has-implicit-hover="true"]) .pinned-tabs-container-separator toolbarbutton {
+  display: none !important;
+}
+
+/* ---- Slab: one panel for the lot */
+@media not -moz-pref("unfold.tabs", "blocks") {
+  zen-workspace {
+    background: linear-gradient(var(--uf-tile), var(--uf-tile)) center / calc(100% - 2 * var(--uf-gap)) 100% no-repeat content-box content-box;
+  }
+}
+
+/* ---- Blocks: a tile each, with the wallpaper in between */
+@media -moz-pref("unfold.tabs", "blocks") {
+  .zen-current-workspace-indicator {
+    background: linear-gradient(var(--uf-tile), var(--uf-tile)) center / calc(100% - 2 * var(--uf-gap)) 100% no-repeat;
+    margin-bottom: 4px !important;
+  }
+  #navigator-toolbox[zen-sidebar-expanded="true"] #tabbrowser-tabs {
+    & .tabbrowser-tab:not([zen-essential], [zen-glance-tab]) {
+      --uf-frame: var(--uf-pink);
+      --uf-icon: var(--uf-ink);
+      margin-block: 4px !important;
+
+      &:not(:hover, [visuallyselected], [multiselected]) > .tab-stack > .tab-background {
+        background: var(--uf-tile) !important;
+      }
+      & .tab-icon-stack {
+        background: var(--uf-frame);
+      }
+      &:is([visuallyselected], [multiselected]) .tab-icon-stack {
+        background: transparent;
+      }
+    }
+    & .tabbrowser-tab:nth-of-type(6n + 2) { --uf-frame: var(--uf-orange); }
+    & .tabbrowser-tab:nth-of-type(6n + 3) { --uf-frame: var(--uf-yellow); }
+    & .tabbrowser-tab:nth-of-type(6n + 4) { --uf-frame: var(--uf-green); }
+    & .tabbrowser-tab:nth-of-type(6n + 5) { --uf-frame: var(--uf-blue); }
+    & .tabbrowser-tab:nth-of-type(6n + 6) { --uf-frame: var(--uf-violet); }
+
+    & zen-folder > .tab-group-label-container {
+      margin-block: 4px !important;
+    }
+    & zen-folder > .tab-group-label-container:not(:hover)::before {
+      background: var(--uf-tile) !important;
+    }
+    & #tabs-newtab-button {
+      margin-block: 4px !important;
+      background: var(--uf-tile);
+    }
+  }
+}
+
+/* ---- New ones fold down into place */
+@media not (prefers-reduced-motion: reduce) {
+  @media not -moz-pref("unfold.still") {
+    .tabbrowser-tab:not([zen-essential], [zen-glance-tab]) > .tab-stack {
+      transform-origin: top;
+      animation: uf-fold 0.34s var(--uf-swing) backwards;
+    }
+  }
+}
+
+/* ---- The arrow back to the tab you're on, once you've scrolled away from it */
+.zen-workspace-scroll-to-tab {
+  border-radius: 0 !important;
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+  box-shadow: none !important;
+}

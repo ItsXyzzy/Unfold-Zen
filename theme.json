@@ -1,0 +1,20 @@
+{
+  "id": "unfold",
+  "name": "unfold",
+  "description": "Square and colourful, to match the unfold bar for Hyprland. Colours can follow your wallpaper.",
+  "homepage": "https://github.com/ItsXyzzy/Unfold-Zen",
+  "author": "ItsXyzzy",
+  "version": "1.0.0",
+  "style": {
+    "chrome": "userChrome.css",
+    "content": "userContent.css"
+  },
+  "preferences": "preferences.json",
+  "scripts": {
+    "unfold.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  },
+  "tags": ["chrome", "content", "square"],
+  "fork": ["zen"]
+}

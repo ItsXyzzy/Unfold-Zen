@@ -1,0 +1,63 @@
+/* Right click menus, and the panels that drop out of buttons */
+
+menupopup,
+panel {
+  --panel-background-color: var(--uf-solid) !important;
+  --panel-background: var(--uf-solid) !important;
+  --arrowpanel-background: var(--uf-solid) !important;
+  --panel-text-color: var(--uf-paper) !important;
+  --arrowpanel-color: var(--uf-paper) !important;
+  --panel-border-color: transparent !important;
+  --arrowpanel-border-color: transparent !important;
+  --panel-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --arrowpanel-menuitem-border-radius: 0px !important;
+  --panel-separator-color: var(--uf-line) !important;
+  --panel-item-hover-bgcolor: var(--uf-now) !important;
+  --panel-item-active-bgcolor: var(--uf-now) !important;
+  color: var(--uf-paper) !important;
+}
+menupopup {
+  --panel-padding: 0px !important;
+  --panel-padding-block: 0px !important;
+}
+menupopup::part(content),
+panel::part(content) {
+  border-radius: 0 !important;
+}
+
+menupopup > :is(menuitem, menu),
+menupopup > menugroup > menuitem,
+menupopup > menucaption {
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 0 !important;
+}
+menupopup > menugroup > menuitem {
+  justify-content: center;
+}
+menupopup > :is(menuitem, menu)[_moz-menuactive]:not([disabled]),
+menupopup > menugroup > menuitem[_moz-menuactive]:not([disabled]) {
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+  fill: var(--uf-ink) !important;
+}
+menuseparator {
+  margin: 4px 14px !important;
+}
+menuseparator::before {
+  border-top: 3px solid var(--uf-line) !important;
+}
+
+.subviewbutton,
+.panel-footer > button,
+.panel-button {
+  border-radius: 0 !important;
+}
+.subviewbutton:not([disabled]):is(:hover, :focus-visible),
+#appMenu-zoom-controls > .subviewbutton:not([disabled]):hover {
+  background: var(--uf-now) !important;
+  color: var(--uf-ink) !important;
+  fill: var(--uf-ink) !important;
+}

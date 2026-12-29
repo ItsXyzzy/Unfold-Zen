@@ -1,0 +1,49 @@
+/* unfold for Zen: the browser's own pages, like settings. Websites are left alone. */
+@import url("../../unfold-colours.css");
+
+@font-face {
+  font-family: "unfold Barlow";
+  src: url("fonts/Barlow-SemiBold.ttf");
+  font-weight: 100 600;
+}
+@font-face {
+  font-family: "unfold Barlow";
+  src: url("fonts/Barlow-Bold.ttf");
+  font-weight: 700 900;
+}
+
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config"), url-prefix("about:support"), url-prefix("about:logins"), url-prefix("about:privatebrowsing"), url-prefix("about:processes"), url-prefix("about:neterror"), url-prefix("about:certerror"), url-prefix("chrome://browser/content/places/") {
+  :root {
+    color-scheme: dark !important;
+    --uf-now: var(--unfold-pink, #FF6B97);
+    --uf-ink: #120C20;
+    --uf-lift: #3A2F56;
+
+    --in-content-page-background: var(--uf-ink) !important;
+    --background-color-canvas: var(--uf-ink) !important;
+    --in-content-box-background: #1E1533 !important;
+    --background-color-box: #1E1533 !important;
+    --in-content-page-color: #FFFFFF !important;
+    --text-color: #FFFFFF !important;
+    --in-content-border-color: transparent !important;
+    --in-content-primary-button-background: var(--uf-now) !important;
+    --in-content-primary-button-background-hover: color-mix(in srgb, var(--uf-now) 85%, white) !important;
+    --in-content-primary-button-text-color: var(--uf-ink) !important;
+    --in-content-accent-color: var(--uf-now) !important;
+    --color-accent-primary: var(--uf-now) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--uf-now) 85%, white) !important;
+    --focus-outline-color: var(--uf-now) !important;
+    --zen-primary-color: var(--uf-now) !important;
+    --zen-colors-tertiary: var(--uf-ink) !important;
+    --zen-colors-border: transparent !important;
+
+    --border-radius-small: 0px !important;
+    --border-radius-medium: 0px !important;
+    --border-radius-large: 0px !important;
+    --button-border-radius: 0px !important;
+    --box-border-radius: 0px !important;
+    --zen-border-radius: 0px !important;
+    font-family: "unfold Barlow", sans-serif !important;
+    font-weight: 600;
+  }
+}
